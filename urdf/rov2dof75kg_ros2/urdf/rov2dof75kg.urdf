@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="rov2dof75kg">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00316105205888551 8.09979351913561E-09 0.0270159196604762"
+        rpy="0 0 0" />
+      <mass
+        value="0.237298075009321" />
+      <inertia
+        ixx="0.000338284074270086"
+        ixy="-5.71726145324389E-11"
+        ixz="5.83414335291243E-07"
+        iyy="0.000336344621919989"
+        iyz="1.44979862862454E-11"
+        izz="0.000414438153118271" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="2.19298510960008E-07 0.0188672608450057 0.00646985145631229"
+        rpy="0 0 0" />
+      <mass
+        value="0.149295151911847" />
+      <inertia
+        ixx="0.000289260968970478"
+        ixy="1.44070186192695E-08"
+        ixz="6.91809551429391E-09"
+        iyy="0.00028073582929536"
+        iyz="-9.79456146462709E-06"
+        izz="0.000324028043381327" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.1295"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="0.158694049687897 1.6591923649105E-07 0.00335898869570288"
+        rpy="0 0 0" />
+      <mass
+        value="0.51413852467831" />
+      <inertia
+        ixx="0.000706135160656903"
+        ixy="2.99876413059421E-09"
+        ixz="-2.94300080254352E-06"
+        iyy="0.0021789325670256"
+        iyz="-3.84265843747201E-09"
+        izz="0.00222581556412635" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0 0.1195 0"
+      rpy="0 -1.5708 -1.5708" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="-8.93192462860164E-09 0.0540045578504241 -0.00836326104627996"
+        rpy="0 0 0" />
+      <mass
+        value="0.258912799869007" />
+      <inertia
+        ixx="0.000492298689490733"
+        ixy="1.25542069731563E-09"
+        ixz="2.22625812304457E-08"
+        iyy="0.000358120995012855"
+        iyz="-6.65778570389193E-06"
+        izz="0.000480644349254053" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="0.33 0 -0.111"
+      rpy="3.1416 0 1.5708" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="-7.59828153006998E-07 -0.00611951191837577 -0.0165705562488666"
+        rpy="0 0 0" />
+      <mass
+        value="0.12437172613368" />
+      <inertia
+        ixx="0.000203595624142687"
+        ixy="1.00995178579836E-09"
+        ixz="2.29192720483584E-08"
+        iyy="0.000215671989138976"
+        iyz="-6.44260498381627E-06"
+        izz="0.00019350598884321" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="0 0.21 0"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="link5">
+    <inertial>
+      <origin
+        xyz="7.84728536911705E-08 0.00603589841720442 -0.0171717194549822"
+        rpy="0 0 0" />
+      <mass
+        value="0.126100087950185" />
+      <inertia
+        ixx="0.000207700413808563"
+        ixy="8.83782184368384E-10"
+        ixz="-2.22665608001433E-08"
+        iyy="0.000219766031572876"
+        iyz="6.65778570400187E-06"
+        izz="0.000196045824840289" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5"
+    type="revolute">
+    <origin
+      xyz="0 0.111 0"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="link4" />
+    <child
+      link="link5" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+  <link
+    name="link6">
+    <inertial>
+      <origin
+        xyz="3.75790060052515E-08 0.000190123766809436 -0.071601249047061"
+        rpy="0 0 0" />
+      <mass
+        value="0.505355232969123" />
+      <inertia
+        ixx="0.000734517148688869"
+        ixy="-5.00667126049789E-09"
+        ixz="-8.60573305307863E-10"
+        iyy="0.000620358478318909"
+        iyz="-1.57014276126385E-07"
+        izz="0.000506575929335254" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rov2dof75kg_ros2/meshes/link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint6"
+    type="revolute">
+    <origin
+      xyz="0 -0.2712 0"
+      rpy="1.5708 0 0" />
+    <parent
+      link="link5" />
+    <child
+      link="link6" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-6.28"
+      upper="6.28"
+      effort="100"
+      velocity="1.0" />
+  </joint>
+</robot>

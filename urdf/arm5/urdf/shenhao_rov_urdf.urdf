@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="shenhao_rov_urdf">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-1.35426997670551E-05 0.0120904936935709 0.00727816534691134"
+        rpy="0 0 0" />
+      <mass
+        value="0.671122860251014" />
+      <inertia
+        ixx="0.00091995781351143"
+        ixy="-1.69131193474739E-07"
+        ixz="4.78162871171789E-09"
+        iyy="0.00112945223544881"
+        iyz="-1.98185743161266E-06"
+        izz="0.000925325802290233" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="0.0192818215132508 -2.26080460263844E-06 0.00616697315956438"
+        rpy="0 0 0" />
+      <mass
+        value="0.406445775634399" />
+      <inertia
+        ixx="0.000765146477429717"
+        ixy="-2.67536932884727E-08"
+        ixz="-2.65171893876863E-05"
+        iyy="0.00078808069255161"
+        iyz="-7.73838014334098E-08"
+        izz="0.000880896764389582" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 1 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint1"
+    type="revolute">
+    <origin
+      xyz="7.19441892178541E-05 -0.0895833555519226 0.00282873481842752"
+      rpy="1.5707963267949 -1.5707963267949 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="-0.00398439059765753 0.000807487874314593 -0.999991736263304" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="0.201056455289311 0.000406021307495535 0.00277625066977243"
+        rpy="0 0 0" />
+      <mass
+        value="1.63641997891449" />
+      <inertia
+        ixx="0.00254776784701312"
+        ixy="-2.11555518405118E-05"
+        ixz="-7.21758755642597E-06"
+        iyy="0.0127385616775045"
+        iyz="-5.14179873587129E-07"
+        izz="0.0128639849406107" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 1 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint2"
+    type="revolute">
+    <origin
+      xyz="0.117999061824232 1.9352695520114E-05 -0.000470142610538793"
+      rpy="1.57079632679489 0 1.5707963267949" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="-0.000164005894187153 0.00398425941129699 -0.999992049357899" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link3">
+    <inertial>
+      <origin
+        xyz="0.000395150329735028 -0.00524582139769418 -0.0961173568909218"
+        rpy="0 0 0" />
+      <mass
+        value="0.390884853698645" />
+      <inertia
+        ixx="0.00067162592361572"
+        ixy="-1.57911288098062E-07"
+        ixz="2.98614859962788E-07"
+        iyy="0.000704188284981013"
+        iyz="2.33800964662778E-05"
+        izz="0.000601089720047647" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 1 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint3"
+    type="revolute">
+    <origin
+      xyz="0.413999104449495 0.000858695325883313 -6.4477541023053E-05"
+      rpy="0 0 1.57079632679489" />
+    <parent
+      link="Link2" />
+    <child
+      link="Link3" />
+    <axis
+      xyz="0.00398425941129035 0.000164005894195257 -0.999992049357899" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="Link4">
+    <inertial>
+      <origin
+        xyz="0.000511980849404292 -9.43985623075849E-05 0.203328790429364"
+        rpy="0 0 0" />
+      <mass
+        value="1.8879865227956" />
+      <inertia
+        ixx="0.00215513424378533"
+        ixy="-1.01354077492815E-06"
+        ixz="-1.46192976368862E-06"
+        iyy="0.00190088275130672"
+        iyz="-1.9208954972406E-07"
+        izz="0.00145046513988633" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 1 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint4"
+    type="revolute">
+    <origin
+      xyz="0.000474126869941804 1.95167014093584E-05 -0.118999053873588"
+      rpy="1.5707963267949 0 -3.14159265358979" />
+    <parent
+      link="Link3" />
+    <child
+      link="Link4" />
+    <axis
+      xyz="0.00207414329920065 0.000155742852719791 0.999997836834529" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="end_effector">
+    <inertial>
+      <origin
+        xyz="0.517344216494356 0.205121989807153 0.00203449305413772"
+        rpy="0 0 0" />
+      <mass
+        value="202.930961013646" />
+      <inertia
+        ixx="28.2006896018012"
+        ixy="-3.97327678288089"
+        ixz="3.50607020079187"
+        iyy="53.4739846513541"
+        iyz="1.59576709251102"
+        izz="52.273355292283" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/end_effector.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 1 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://shenhao_rov_urdf/meshes/end_effector.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint5"
+    type="revolute">
+    <origin
+      xyz="0.000232296829827838 1.74426573931533E-05 0.111996276928653"
+      rpy="0 0 0" />
+    <parent
+      link="Link4" />
+    <child
+      link="end_effector" />
+    <axis
+      xyz="0.00207414329920079 0.000155742852722371 0.999997836834529" />
+    <limit
+      lower="-3.1416"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

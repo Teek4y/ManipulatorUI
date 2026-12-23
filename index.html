@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>机械臂显示控制终端</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>机械臂显示控制终端</h1>
+          <p id="runtimeStatus">未连接</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls" aria-label="全局设置">
+        <label>
+          机械臂
+          <select id="robotType">
+            <option value="5">5功能机械臂</option>
+            <option value="7" selected>7功能机械臂</option>
+          </select>
+        </label>
+        <label>
+          基座朝向
+          <select id="baseOrientation">
+            <option value="base-z-to-z-pos">Z+</option>
+            <option value="base-z-to-z-neg">Z-</option>
+            <option value="base-z-to-x-pos">X+</option>
+            <option value="base-z-to-x-neg">X-</option>
+            <option value="base-z-to-y-pos" selected>Y+</option>
+            <option value="base-z-to-y-neg">Y-</option>
+          </select>
+        </label>
+        <button id="loadBundledUrdf" type="button">默认URDF</button>
+        <button id="pickUrdfFolder" type="button">本地URDF文件夹</button>
+        <button id="pickUrdfFile" type="button">选择URDF</button>
+        <button id="pickConfigFile" type="button">加载配置</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="video-panel" aria-labelledby="videoTitle">
+        <div class="section-header video-header">
+          <div class="video-title-block">
+            <h2 id="videoTitle">视频预览</h2>
+            <p id="videoStatus">等待视频地址</p>
+          </div>
+          <div class="video-controls">
+            <input id="videoUrl" type="text" aria-label="RTSP/代理地址" autocomplete="off" value="rtsp://192.168.1.168:8554/0" placeholder="RTSP/代理地址" title="RTSP/代理地址" />
+            <select id="videoTransport" aria-label="传输方式" title="传输方式">
+              <option value="auto">自动/RTSP网关</option>
+              <option value="browser">浏览器视频地址</option>
+              <option value="proxy">自定义代理模板</option>
+              <option value="mjpeg">MJPEG图像流</option>
+              <option value="usb">本地USB相机</option>
+            </select>
+          </div>
+        </div>
+        <div class="video-body">
+          <div id="videoStage" class="video-stage">
+            <video id="videoPreview" muted playsinline autoplay controls></video>
+            <img id="mjpegPreview" alt="视频预览" />
+            <div id="videoPlaceholder" class="video-placeholder">
+              <strong>VIDEO</strong>
+              <span>低延迟预览窗口</span>
+            </div>
+          </div>
+          <div class="video-actions">
+            <button id="openVideo" type="button">打开</button>
+            <button id="rotateVideo" type="button">旋转90°</button>
+            <button id="flipVideoH" type="button" aria-pressed="false">水平翻转</button>
+            <button id="flipVideoV" type="button" aria-pressed="false">垂直翻转</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="keyboard-panel" aria-labelledby="keyboardMonitorTitle">
+        <div class="section-header">
+          <div>
+            <h2 id="keyboardMonitorTitle">控制输入</h2>
+            <p id="inputStatus">键盘输入已启用</p>
+            <div id="inputDeviceStatus" class="input-device-status" role="status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Sigma.7 未连接</span>
+            </div>
+          </div>
+          <div class="input-source-switch" role="tablist" aria-label="输入设备选择">
+            <button type="button" class="input-source-tab active" data-source="keyboard" role="tab">键盘</button>
+            <button type="button" class="input-source-tab" data-source="gamepad" role="tab">手柄</button>
+            <button type="button" class="input-source-tab" data-source="sigma7" role="tab">Sigma.7</button>
+            <button type="button" class="input-source-tab" data-source="omni" role="tab">Omni</button>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="控制模式">
+          <button data-mode="joint_abs" type="button">关节绝对</button>
+          <button data-mode="joint_vel" type="button">关节速度</button>
+          <button data-mode="carte_abs" type="button">末端绝对</button>
+          <button data-mode="carte_vel" type="button" class="active">末端速度</button>
+          <button data-mode="carte_inc" type="button">末端增量</button>
+          <button data-mode="elbow_vel" type="button">肘部速度</button>
+        </div>
+
+        <div class="control-panel-body">
+          <div id="speedControlBar" class="speed-control-bar">
+            <label id="linearSpeedField">
+              平移速度
+              <div class="unit-input">
+                <input id="linearSpeed" type="number" step="0.001" min="0" value="0.02" />
+                <span>m/s</span>
+              </div>
+            </label>
+            <label id="angularSpeedField">
+              姿态速度
+              <div class="unit-input">
+                <input id="angularSpeed" type="number" step="0.01" min="0" value="0.2" />
+                <span>°/s</span>
+              </div>
+            </label>
+            <label id="jointSpeedField" hidden>
+              关节速度
+              <div class="unit-input">
+                <input id="jointSpeed" type="number" step="0.01" min="0" value="0.2" />
+                <span>°/s</span>
+              </div>
+            </label>
+          </div>
+
+          <section id="absTargetPanel" class="abs-target-panel" hidden>
+            <div class="abs-target-header">
+              <strong id="absTargetTitle">期望目标位置</strong>
+              <span id="absTargetHint">部分为空时读取当前机械臂状态补齐，全空不发送</span>
+            </div>
+            <div id="absTargetInputs" class="abs-target-inputs"></div>
+            <div class="abs-target-footer">
+              <div class="button-row">
+                <button id="sendAbsTarget" type="button">发送目标</button>
+                <button id="fillAbsTarget" type="button">填入当前状态</button>
+                <button id="clearAbsTarget" type="button">清空输入</button>
+              </div>
+              <p id="absTargetStatus" class="trajectory-status"></p>
+            </div>
+          </section>
+
+          <section id="trajectoryPanel" class="trajectory-panel" hidden>
+            <div class="trajectory-executor">
+              <strong>轨迹读取与执行</strong>
+              <div class="trajectory-controls">
+                <label>
+                  <span class="field-label-inline">轨迹文件（<em id="trajectoryFolderLabel">trajectory/arm7</em>）</span>
+                  <select id="trajectoryFile"></select>
+                </label>
+                <label>
+                  到位容差
+                  <input id="trajectoryTolerance" type="number" min="0" step="0.001" value="0.01" />
+                </label>
+              </div>
+              <div class="button-row trajectory-buttons">
+                <button id="refreshTrajectory" type="button">刷新列表</button>
+                <button id="loadTrajectory" type="button">读取轨迹</button>
+                <button id="previewTrajectory" type="button">预览轨迹</button>
+                <button id="clearTrajectoryPreview" type="button">清除预览</button>
+                <button id="startTrajectory" type="button">启动轨迹</button>
+                <button id="stopTrajectory" type="button">停止轨迹</button>
+              </div>
+              <p id="trajectoryStatus" class="trajectory-status">未加载轨迹</p>
+              <div id="trajectoryStartPose" class="trajectory-start-pose" hidden></div>
+            </div>
+            <div class="trajectory-recorder">
+              <strong>轨迹录制（支持 .txt / .csv）</strong>
+              <div class="trajectory-record-controls">
+                <label>
+                  保存文件名
+                  <input id="trajectoryRecordName" type="text" maxlength="80" value="RecordedTrajectory.txt" />
+                </label>
+                <label>
+                  采样间隔 (ms)
+                  <input id="trajectoryRecordInterval" type="number" min="20" max="5000" step="10" value="100" />
+                </label>
+              </div>
+              <div class="button-row">
+                <button id="startTrajectoryRecord" type="button">开始录制</button>
+                <button id="stopTrajectoryRecord" type="button" disabled>停止录制</button>
+                <button id="saveTrajectoryRecord" type="button" disabled>保存轨迹</button>
+              </div>
+              <p id="trajectoryRecordStatus" class="trajectory-status">尚未录制</p>
+            </div>
+          </section>
+
+          <div id="hapticReadout" class="haptic-readout" hidden></div>
+
+          <div id="keymapGrid" class="keymap-grid"></div>
+        </div>
+      </section>
+
+      <section class="visualizer-panel" aria-labelledby="visualizerTitle">
+        <div class="section-header visualizer-header">
+          <div class="visualizer-title-block">
+            <h2 id="visualizerTitle">URDF可视化</h2>
+            <p id="urdfStatus">等待加载URDF</p>
+          </div>
+          <div class="view-actions">
+            <div class="camera-switch" role="group" aria-label="视图投影">
+              <button data-camera="perspective" type="button" class="active">透视</button>
+              <button data-camera="orthographic" type="button">正交</button>
+            </div>
+            <button id="resetCamera" type="button">重置视角</button>
+            <button id="toggleSimulation" type="button" aria-pressed="false">模拟状态</button>
+          </div>
+        </div>
+
+        <div class="visualizer-wrap">
+          <canvas id="robotCanvas" width="960" height="620" aria-label="机械臂URDF状态可视化"></canvas>
+          <div class="canvas-hud">
+            <span id="modelName">未加载模型</span>
+            <span id="jointCount">0 joints</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="data-panel" aria-labelledby="dataFrameTitle">
+        <div class="section-header">
+          <div>
+            <h2 id="dataFrameTitle">状态监控</h2>
+            <p id="controlStatus">控制通道未连接</p>
+          </div>
+        </div>
+
+        <div class="network-grid network-grid-3">
+          <label>
+            网关IP
+            <input id="gatewayIp" type="text" value="127.0.0.1" autocomplete="off" />
+          </label>
+          <label>
+            网关端口
+            <input id="gatewayPort" type="number" min="1" max="65535" value="9000" />
+          </label>
+          <label>
+            发送频率 (Hz)
+            <input id="sendRate" type="number" min="1" max="120" value="30" />
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="connectState" type="button">连接状态</button>
+          <button id="connectCommand" type="button">连接控制</button>
+        </div>
+
+        <section class="pose-telemetry" aria-labelledby="poseTelemetryTitle">
+          <div class="pose-telemetry-header">
+            <h3 id="poseTelemetryTitle">末端位姿与力反馈</h3>
+            <div class="feedback-badges">
+              <span id="badgePose" class="fb-badge">位姿缺失</span>
+              <span id="badgeWrench" class="fb-badge">力反馈缺失</span>
+            </div>
+          </div>
+          <div id="endEffectorPoseReadout" class="pose-readout-grid"></div>
+        </section>
+
+        <section class="telemetry" aria-labelledby="telemetryTitle">
+          <h3 id="telemetryTitle">关节反馈帧（角度 / 电流）</h3>
+          <div id="jointTelemetry" class="joint-telemetry"></div>
+        </section>
+
+        <section class="command-frame" aria-labelledby="commandFrameTitle">
+          <h3 id="commandFrameTitle">当前指令帧</h3>
+          <pre id="lastCommand">{}</pre>
+        </section>
+      </section>
+    </main>
+
+    <button id="emergencyStop" class="emergency-stop" type="button">急停</button>
+
+    <input id="urdfFileInput" type="file" accept=".urdf,.xml" hidden />
+    <input id="configFileInput" type="file" accept=".json" hidden />
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

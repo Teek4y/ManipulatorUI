@@ -1,0 +1,14 @@
+# Large local binaries (exceeds GitHub 100 MB file limit)
+ffmpeg.exe
+
+# Runtime logs
+logs/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS noise
+.DS_Store
+Thumbs.db

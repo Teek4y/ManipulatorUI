@@ -1,0 +1,184 @@
+{
+  "network": {
+    "state": {
+      "ip": "127.0.0.1",
+      "port": 9001,
+      "path": ""
+    },
+    "command": {
+      "ip": "127.0.0.1",
+      "port": 9002,
+      "path": ""
+    },
+    "udp": {
+      "wsHost": "127.0.0.1",
+      "stateWsPort": 9001,
+      "commandWsPort": 9002,
+      "commandHost": "auto",
+      "commandPort": 14550,
+      "feedbackBindHost": "0.0.0.0",
+      "feedbackPort": 14551,
+      "broadcastAddress": "255.255.255.255",
+      "discoveryPort": 14552,
+      "discoveryTimeoutSec": 3.0,
+      "discoveryName": "",
+      "statePushHz": 15.0,
+      "writeQueueLen": 16,
+      "writeStallSec": 3.0
+    },
+    "sigma7": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 6340,
+      "targetPosition": [0, 0, 0],
+      "stiffness": 200,
+      "damping": 5,
+      "maxForce": 20,
+
+      "targetAlpha": 0,
+      "alphaStiffness": 0.01,
+      "alphaDamping": 0.001,
+      "maxAlphaTorque": 0.4,
+
+      "targetBeta": 0,
+      "betaStiffness": 0.004,
+      "betaDamping": 0.001,
+      "maxBetaTorque": 0.4,
+
+      "targetGamma": 30,
+      "gammaStiffness": 0.00,
+      "gammaDamping": 0.000,
+      "maxGammaTorque": 0.4,
+      
+      "gripperTargetDeg": 20,
+      "gripperStiffness": 0.04,
+      "gripperDamping": 0.00015,
+      "maxGripperForce": 2.0,
+      "gripperForceFeedbackEnabled": true,
+      "gripperForceFeedbackA": 0.003,
+      "gripperForceFeedbackB": 0.0,
+      "gripperForceFeedbackAngleLimitDeg": 15.0,
+      "gripperForceFeedbackAngleHysteresisDeg": 4.0,
+      "gripperTactileDeadband": 10.0,
+      "gripperTactileFilterTauSec": 0.08,
+      "gripperTactileTimeoutSec": 0.5,
+
+      "maxGripperTactileForce": 0.3,
+      "gripperTactileSlewRateNps": 2.0,
+      "gripperButtonEmulationAngleDeg": 2.0,
+      "gripperButtonEmulationForceN": 0.3,
+
+      "controlEnabled": true,
+      "controlRateHz": 100,
+
+      "positionDeadZone": 0.02,
+      "xDeadZoneScale": 1.5,
+
+      "rotationDeadZoneDeg": 4.0,
+      "rotationInputDeadZoneDeg": 10.0,
+      "rollInputDeadZoneDeg": 15.0,
+      "gripperDeadZoneDeg": 10.0,
+      "gripperOpenDeadZoneDeg": 2.0,
+      "gripperOpenDeadZoneHysteresisDeg": 1.0,
+      "gripperCloseForceLimit": 2400.0,
+      "gripperCloseForceReleaseRatio": 0.85,
+      "gripperCloseForceBypassAngleDeg": 3.0,
+      "gripperCloseForceBypassHysteresisDeg": 1.0,
+      "gripperTactileBiasMaxDeg": 4.0,
+      "gripperForceDeadZoneDeg": 4.0,
+
+
+      "angularVelocityFilterTauSec": 0.01,
+      
+      "linearVelocityMps": 0.02,
+      "angularVelocityRadps": 0.5,
+      "gammaLimitDeg": 30
+    },
+    "sendRateHz": 15,
+    "stateRenderHz": 5,
+    "commandFrameViewHz": 10
+  },
+  "video": {
+    "transport": "auto",
+    "gatewayApi": "http://127.0.0.1:8082/api/stream?url={encodedUrl}",
+    "proxyTemplate": "http://127.0.0.1:8888/stream?src={encodedUrl}",
+    "defaultUrl": "rtsp://192.168.1.168:8554/0"
+  },
+  "robots": {
+    "5": {
+      "label": "5功能机械臂",
+      "urdf": "urdf/arm5/urdf/shenhao_rov_urdf.urdf",
+      "assetRoot": "urdf/arm5",
+      "packageName": "shenhao_rov_urdf",
+      "jointSigns": [-1, -1, 1, 1, 1],
+      "jointOffsets": [-90, -90, 180, 0, 0]
+    },
+    "7": {
+      "label": "7功能机械臂",
+      "urdf": "urdf/rov2dof75kg_ros2/urdf/rov2dof75kg_simplified_with_rov.urdf",
+      "assetRoot": "urdf/rov2dof75kg_ros2",
+      "packageName": "rov2dof75kg_ros2",
+      "jointSigns": [1, 1, 1, 1, 1, 1, 1],
+      "jointOffsets": [-90, 0, 0, 0, 0, 0, -10]
+    }
+  },
+  "keyboard": {
+    "cartesian": {
+      "w": { "axis": "x", "value": 1 },
+      "s": { "axis": "x", "value": -1 },
+      "a": { "axis": "y", "value": -1 },
+      "d": { "axis": "y", "value": 1 },
+      "q": { "axis": "z", "value": -1 },
+      "e": { "axis": "z", "value": 1 },
+      "ArrowLeft": { "axis": "roll", "value": -1 },
+      "ArrowRight": { "axis": "roll", "value": 1 },
+      "i": { "axis": "pitch", "value": 1, "robot": "7" },
+      "k": { "axis": "pitch", "value": -1, "robot": "7" },
+      "j": { "axis": "yaw", "value": 1 },
+      "l": { "axis": "yaw", "value": -1 },
+      "ArrowUp": { "axis": "gripper", "value": 1 },
+      "ArrowDown": { "axis": "gripper", "value": -1 }
+    },
+    "joint": {
+      "w": { "joint": 0, "value": 1 },
+      "s": { "joint": 0, "value": -1 },
+      "a": { "joint": 1, "value": -1 },
+      "d": { "joint": 1, "value": 1 },
+      "q": { "joint": 2, "value": -1 },
+      "e": { "joint": 2, "value": 1 },
+      "i": { "joint": 3, "value": 1, "robot": "7" },
+      "k": { "joint": 3, "value": -1, "robot": "7" },
+      "j": { "joint": 4, "value": -1, "robot": "7" },
+      "l": { "joint": 4, "value": 1, "robot": "7" },
+      "ArrowLeft": { "joint": "penultimate", "value": -1 },
+      "ArrowRight": { "joint": "penultimate", "value": 1 },
+      "ArrowUp": { "joint": "last", "value": 1 },
+      "ArrowDown": { "joint": "last", "value": -1 }
+    },
+    "elbow": {
+      "w": { "axis": "x", "value": 1 },
+      "s": { "axis": "x", "value": -1 },
+      "a": { "axis": "y", "value": -1 },
+      "d": { "axis": "y", "value": 1 },
+      "q": { "axis": "z", "value": -1 },
+      "e": { "axis": "z", "value": 1 }
+    }
+  },
+  "gamepad": {
+    "deadZone": 0.18,
+    "axes": {
+      "leftY": { "index": 1, "target": "x", "scale": -1 },
+      "leftX": { "index": 0, "target": "y", "scale": 1 },
+      "rightY": { "index": 3, "target": "pitch", "scale": -1 },
+      "rightX": { "index": 2, "target": "yaw", "scale": -1 }
+    },
+    "buttons": {
+      "leftShoulder": { "index": 4, "target": "roll", "value": -1 },
+      "rightShoulder": { "index": 5, "target": "roll", "value": 1 },
+      "leftTrigger": { "index": 6, "target": "gripper", "value": -1 },
+      "rightTrigger": { "index": 7, "target": "gripper", "value": 1 },
+      "dpadUp": { "index": 12, "target": "z", "value": 1 },
+      "dpadDown": { "index": 13, "target": "z", "value": -1 }
+    }
+  }
+}

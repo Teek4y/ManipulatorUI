@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="5dof">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.00485451009885482 -2.59943985393479E-06 0.0263446523736857"
+        rpy="0 0 0" />
+      <mass
+        value="0.671122960728356" />
+      <inertia
+        ixx="0.000925313251860109"
+        ixy="-4.01664808439553E-09"
+        ixz="-1.16846340856845E-06"
+        iyy="0.000919957674247248"
+        iyz="2.60136164675367E-10"
+        izz="0.00112946492861334" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Link1">
+    <inertial>
+      <origin
+        xyz="-2.45547213668579E-07 -0.0192569549615875 0.00624390277382553"
+        rpy="0 0 0" />
+      <mass
+        value="0.406428939943577" />
+      <inertia
+        ixx="0.000788175210643057"
+        ixy="-4.93100873734614E-08"
+        ixz="1.59823145763805E-09"
+        iyy="0.000765267343795205"
+        iyz="2.69766345942475E-05"
+        izz="0.000880684432245981" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint1"
+    type="continuous">
+    <origin
+      xyz="0 0 0.128"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Link1" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+    <calibration
+      rising="0"
+      falling="0" />
+    <dynamics
+      damping="0"
+      friction="0" />
+    <safety_controller
+      soft_upper_limit="1"
+      soft_lower_limit="-1"
+      k_position="0"
+      k_velocity="0" />
+  </joint>
+  <link
+    name="Link2">
+    <inertial>
+      <origin
+        xyz="0.201056483879076 2.0255316798834E-07 0.00280761482028138"
+        rpy="0 0 0" />
+      <mass
+        value="1.63641830801695" />
+      <inertia
+        ixx="0.00254772541527755"
+        ixy="-5.34163934385369E-08"
+        ixz="-8.82511105591453E-06"
+        iyy="0.0127386035775958"
+        iyz="3.21316535124051E-10"
+        izz="0.0128639844810934" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint2"
+    type="continuous">
+    <origin
+      xyz="0 -0.118 0"
+      rpy="1.5708 0 0" />
+    <parent
+      link="Link1" />
+    <child
+      link="Link2" />
+    <axis
+      xyz="0 0 -1" />
+    <safety_controller
+      soft_upper_limit="1"
+      soft_lower_limit="-1"
+      k_velocity="0" />
+  </joint>
+  <link
+    name="Link3">
+    <inertial>
+      <origin
+        xyz="-1.57456680915935E-07 0.00526205999417989 -0.0961168560276986"
+        rpy="0 0 0" />
+      <mass
+        value="0.390883222539035" />
+      <inertia
+        ixx="0.000671620070242985"
+        ixy="4.42272164588798E-09"
+        ixz="-6.55221553899744E-08"
+        iyy="0.000704196508419137"
+        iyz="-2.33631555578856E-05"
+        izz="0.000601087889440862" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.866666666666667 0.909803921568627 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint3"
+    type="continuous">
+    <origin
+      xyz="0.414 0 0"
+      rpy="0 0 1.5708" />
+    <parent
+      link="Link2" />
+    <child
+      link="Link3" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="Link4">
+    <inertial>
+      <origin
+        xyz="9.05736155861203E-05 -0.000142812984600227 0.203330882655722"
+        rpy="0 0 0" />
+      <mass
+        value="1.891633351484" />
+      <inertia
+        ixx="0.00215522023436779"
+        ixy="-1.24889321664691E-11"
+        ixz="1.59057822896986E-11"
+        iyy="0.0019009859697527"
+        iyz="-1.24032943424031E-07"
+        izz="0.0014505692299218" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint4"
+    type="continuous">
+    <origin
+      xyz="0 0 -0.119"
+      rpy="1.5708 0 0" />
+    <parent
+      link="Link3" />
+    <child
+      link="Link4" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="End_Effector">
+    <inertial>
+      <origin
+        xyz="0.000114044992627405 -0.000179821897432597 -0.0399465616401441"
+        rpy="0 0 0" />
+      <mass
+        value="1.5023195726595" />
+      <inertia
+        ixx="0.00131955776382813"
+        ixy="-1.24936674153463E-11"
+        ixz="1.38719452149234E-11"
+        iyy="0.00106532349918281"
+        iyz="-1.24042000199543E-07"
+        izz="0.000862050111017154" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/End_Effector.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://5dof/meshes/End_Effector.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Joint5"
+    type="fixed">
+    <origin
+      xyz="0 0 0.2667"
+      rpy="0 0 0" />
+    <parent
+      link="Link4" />
+    <child
+      link="End_Effector" />
+    <axis
+      xyz="0 0 0" />
+    <limit
+      lower="-6.28"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>
