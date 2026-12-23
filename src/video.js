@@ -43,6 +43,9 @@ export class VideoPreview {
     // 画面翻转状态：水平翻转 / 垂直翻转
     this.flipH = false;
     this.flipV = false;
+    // RTSP MJPEG 断流自动重连定时器与重试计数
+    this.reconnectTimer = null;
+    this.reconnectAttempt = 0;
     // 创建 ResizeObserver 监听舞台容器尺寸变化，变化时重新应用旋转缩放
     this.resizeObserver = new ResizeObserver(() => this.applyRotation());
     // 开始观察舞台容器的尺寸
@@ -156,11 +159,21 @@ export class VideoPreview {
     this.applyBrowserVideoSource(resolvedUrl);
   }
 
+  clearReconnectTimer() {
+    if (this.reconnectTimer !== null) {
+      window.clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+  }
+
   /**
    * 清除当前视频/图像源，重置所有状态
    * 在切换视频源之前调用，确保干净的状态
    */
   clear() {
+    // 取消待执行的自动重连
+    this.clearReconnectTimer();
+    this.reconnectAttempt = 0;
     // 停止本地 USB 相机流（如果有）
     this.stopLocalStream();
     // 暂停 <video> 播放
@@ -294,7 +307,7 @@ export class VideoPreview {
       // ── 根据网关返回的类型选择显示方式 ──
       // 如果网关返回 MJPEG 类型或 URL 中包含 /mjpeg，使用 <img> 标签
       if (info.type === "mjpeg" || /\/mjpeg(\?|$)/i.test(info.url)) {
-        this.applyMjpegSource(info.url, "RTSP拉流中");
+        this.applyMjpegSource(info.url, "RTSP拉流中", { autoReconnect: true, requestId });
       } else {
         // 否则使用 <video> 标签（如 HLS/DASH/WebSocket 等）
         this.applyBrowserVideoSource(info.url);
@@ -357,12 +370,19 @@ export class VideoPreview {
    * @param {string} url     - MJPEG 流 URL
    * @param {string} message - 成功时显示的提示文本
    */
-  applyMjpegSource(url, message) {
+  applyMjpegSource(url, message, options = {}) {
+    const autoReconnect = Boolean(options.autoReconnect);
+    const requestId = options.requestId ?? this.requestId;
+    this.clearReconnectTimer();
     // 在 URL 后追加缓存破坏参数，避免浏览器缓存 MJPEG 流
     const cacheBustedUrl = appendCacheBuster(url);
 
     // 图片加载完成回调：获取原始分辨率
     this.image.onload = () => {
+      if (requestId !== this.requestId) {
+        return;
+      }
+      this.reconnectAttempt = 0;
       // 获取图片原始宽度
       const width = this.image.naturalWidth || 0;
       // 获取图片原始高度
@@ -373,7 +393,24 @@ export class VideoPreview {
 
     // 图片加载失败回调
     this.image.onerror = () => {
-      this.status.textContent = "MJPEG视频加载失败，请检查RTSP网关或地址";
+      if (requestId !== this.requestId) {
+        return;
+      }
+      if (!autoReconnect) {
+        this.status.textContent = "MJPEG视频加载失败，请检查RTSP网关或地址";
+        return;
+      }
+      this.reconnectAttempt += 1;
+      const delay = Math.min(5000, 1500 + (this.reconnectAttempt - 1) * 1000);
+      this.status.textContent = `RTSP视频流中断，${(delay / 1000).toFixed(1)}s后自动重连 (第${this.reconnectAttempt}次)`;
+      this.clearReconnectTimer();
+      this.reconnectTimer = window.setTimeout(() => {
+        this.reconnectTimer = null;
+        if (requestId !== this.requestId) {
+          return;
+        }
+        this.applyMjpegSource(url, message, { autoReconnect: true, requestId });
+      }, delay);
     };
 
     // 设置图片源，触发 MJPEG 流加载

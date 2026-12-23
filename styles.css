@@ -453,6 +453,7 @@ button:focus-visible {
   object-fit: contain;
   background: #050607;
   transform-origin: center;
+  image-orientation: none;
 }
 
 .video-stage.is-video video,
